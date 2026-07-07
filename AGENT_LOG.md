@@ -61,9 +61,20 @@
 - MockLlm 增加上下文捕获（供演示②断言回灌内容）
 
 ## WS-H 机制演示 完成（§A.6）
-- T18 MechanismDemosTest（commit 待填）：mock LLM 下确定性复现三行为
+- T18 MechanismDemosTest（commit ce74bc2）：mock LLM 下确定性复现三行为
   ① 护栏拦截 edit_file(src/test)→文件未变+回灌"被拒"
   ② 反馈闭环：第1轮 run_tests 失败→第2轮上下文含 ASSERTION_FAILURE + Foo.java:42
   ③ 重点维度：FailureClassifier 分类 + TerminationDecider 无进展停机
 - `mvn -Dtest=MechanismDemosTest test` 一键复现，3/3 过
 - 累计 116 测试全绿
+
+## WS-I 交付 完成
+- T21 OpenAiCompatibleClient（commit 2877bce）：注入 HttpExecutor 离线测试，Bearer auth，4 测试
+- T19 Main 入口 + RealProcessExecutor + Dockerfile + .gitlab-ci.yml(unit-test job) + shade fat-jar（commit a9ca61c）
+  - 冒烟：`java -jar target/fixloop-*.jar .` 跑通，3 轮后 TerminationDecider 无进展停机（target/ 被 JAR 锁致 mvn 退出码非零，harness 正确判定）
+- T17 WebServer（commit 171a691）：Javalin 仪表盘 + RunRegistry + BlockingHitlResolver（HITL 阻塞），3 测试
+- T20 README（commit 171a691）：§五.4 必备章节齐全
+
+## 全部完成
+- 21/21 task；123 测试全绿；6 维度最低实现 + 反馈闭环重点深入
+- 交付物：SPEC/PLAN/SPEC_PROCESS/AGENT_LOG/README/REFLECTION + 源码 + Dockerfile + .gitlab-ci.yml + 3 机制演示
