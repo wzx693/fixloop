@@ -97,3 +97,14 @@ CI：`.gitlab-ci.yml` 含 `unit-test` job（每次 push 跑 `mvn test`）。
 ## 凭据与分发设计
 
 详见 `SPEC.md` §7。技术选型详见 `SPEC.md` §8。
+
+## 第三方依赖与许可证
+
+| 依赖 | 用途 | 许可证 |
+|---|---|---|
+| JUnit 5 | 测试框架 | Eclipse Public License 2.0 |
+| Mockito | 测试桩 | MIT |
+| Jackson (databind/dataformat-yaml) | JSON/YAML 解析 | Apache License 2.0 |
+| Javalin | Web 仪表盘 | Apache License 2.0 |
+
+JDK 21+（Oracle JDK / GPL+CE）、Maven 3.9+（Apache License 2.0）。

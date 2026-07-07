@@ -233,6 +233,34 @@ WS-A 基础(顺序,阻塞全部)
 | T21 | T03,T14 | 任意 |
 
 ## 签字确认
-- [ ] 用户已审阅 PLAN，签字确认。
-- [ ] 签字后进入冷启动验证（§4.5）：换一个不同 agent、全新 session、只给 SPEC+PLAN 做 T15/T07 等 1-2 个 task，记录 spec 缺陷到 `SPEC_PROCESS.md`。
-- [ ] 冷启动验证通过后，方开始 TDD 实现。
+- [x] 用户已审阅 PLAN，签字确认。
+- [x] 冷启动验证（§4.5）已完成，缺陷修订见 `SPEC_PROCESS.md`。
+- [x] TDD 实现已完成。
+
+## 完成状态与 commit hash（§4.7 持续更新）
+
+| Task | 状态 | commit | 测试数 |
+|---|---|---|---|
+| T01 骨架 | ✅ | fb7e289 | 0（基线） |
+| T02 数据模型 | ✅ | ed0bcfd | 11 |
+| T03 LlmClient+MockLlm | ✅ | b3dceea | 4 |
+| T04 ActionParser | ✅ | fc086a3 | 13 |
+| T05 MavenTestRunner | ✅ | a268852 | 4 |
+| T06 FailureParser | ✅ | abf141b | 5 |
+| T07 FailureClassifier | ✅ | 30bb940 | 13 |
+| T08 FeedbackInjector | ✅ | bc4a566 | 6 |
+| T09 TerminationDecider | ✅ | fc14771 | 7 |
+| T10 Guardrail | ✅ | b675d9f | 10 |
+| T11 HitlStateMachine | ✅ | ec4f03e | 8 |
+| T12 MemoryStore | ✅ | 941d497 | 6 |
+| T13 ConfigLoader | ✅ | 1d2888e | 4 |
+| T14 CredentialStore | ✅ | 52e00a6 | 8 |
+| T15 ToolDispatcher | ✅ | 4a1bb2f | 10 |
+| T16 AgentLoop | ✅ | 271f8fe | 4 |
+| T17 WebServer | ✅ | 171a691 | 3 |
+| T18 机制演示 | ✅ | ce74bc2 | 3 |
+| T19 Docker+CI+Main | ✅ | a9ca61c | — |
+| T20 README | ✅ | 171a691 | — |
+| T21 OpenAiCompatibleClient | ✅ | 2877bce | 4 |
+
+累计 123 测试全绿。冷启动修订致 T05/T06 顺序对调（T05 委托 T06）。
