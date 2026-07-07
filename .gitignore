@@ -1,0 +1,26 @@
+# 凭据与本地状态
+.env
+.env.*
+!.env.example
+.fixloop/
+credentials.enc
+
+# 构建产物
+target/
+*.class
+*.jar
+
+# 冷启动验证一次性产物
+coldstart/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.eclipse/
+
+# 系统
+.DS_Store
+Thumbs.db
