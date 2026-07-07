@@ -1,7 +1,8 @@
 # FixLoop CI（NJU Git / GitLab）。§五.6：必须含名为 unit-test 的 job。
+# 镜像构建在本地用 `docker build` 完成（Dockerfile 在仓库根）；NJU shared runner
+# 无法拉取外部 registry 镜像做 DinD/Kaniko 构建，故 CI 只保留 unit-test。
 stages:
   - test
-  - build
 
 unit-test:
   stage: test
@@ -15,16 +16,3 @@ unit-test:
         - target/surefire-reports/TEST-*.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
-
-# 用 Kaniko 构建 Docker 镜像（不需要 Docker-in-Docker，shared runner 友好）。
-# --no-push 只验证 Dockerfile 能构建（不推 registry，免凭据）。§4.8 容器分发 CI 构建。
-build-image:
-  stage: build
-  image:
-    name: gcr.io/kaniko-project/executor:debug
-    entrypoint: [""]
-  script:
-    - /kaniko/executor --context "$CI_PROJECT_DIR" --dockerfile "$CI_PROJECT_DIR/Dockerfile" --no-push
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-  allow_failure: true
