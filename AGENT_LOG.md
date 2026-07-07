@@ -34,3 +34,12 @@
 
 ## WS-A 基础完成
 - 累计 28 测试全绿；T01–T04 顺序完成；可进入并行工作流 B/C/D/E
+
+## WS-B 反馈闭环（重点维度）完成
+- T06 FailureParser（commit abf141b）：surefire XML→ParsedReport，JDK DOM，5 测试
+- T07 FailureClassifier（commit 30bb940）：优先级链+栈帧选取+编译错误走 message，13 测试
+- T08 FeedbackInjector（commit bc4a566）：结构化回灌段落，6 测试
+- T09 TerminationDecider（commit fc14771）：签名级无进展检测，7 测试
+- T05 MavenTestRunner：注入 ProcessExecutor 可离线测试；编译失败合成 (compilation) Failure，4 测试
+- WS-B 内 T05/T06 顺序对调（T05 委托 T06 的 FailureParser，故先实现 T06）——合理重排
+- 累计 63 测试全绿；重点维度五机制（TestRunner/FailureParser/FailureClassifier/FeedbackInjector/TerminationDecider）全部代码化、可脱 LLM 单测
