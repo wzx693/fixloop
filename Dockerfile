@@ -16,4 +16,5 @@ COPY --from=build /build/target/fixloop-*.jar /app/fixloop.jar
 COPY --from=build /usr/share/maven /usr/share/maven
 ENV MAVEN_HOME=/usr/share/maven
 ENV PATH="/usr/share/maven/bin:${PATH}"
+# 默认 CLI 入口；Web 部署时覆盖为：java -cp /app/fixloop.jar io.fixloop.web.WebMain
 ENTRYPOINT ["java", "-jar", "/app/fixloop.jar"]
