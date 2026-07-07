@@ -40,6 +40,30 @@
 - T07 FailureClassifier（commit 30bb940）：优先级链+栈帧选取+编译错误走 message，13 测试
 - T08 FeedbackInjector（commit bc4a566）：结构化回灌段落，6 测试
 - T09 TerminationDecider（commit fc14771）：签名级无进展检测，7 测试
-- T05 MavenTestRunner：注入 ProcessExecutor 可离线测试；编译失败合成 (compilation) Failure，4 测试
+- T05 MavenTestRunner（commit a268852）：注入 ProcessExecutor 可离线测试；编译失败合成 (compilation) Failure，4 测试
 - WS-B 内 T05/T06 顺序对调（T05 委托 T06 的 FailureParser，故先实现 T06）——合理重排
-- 累计 63 测试全绿；重点维度五机制（TestRunner/FailureParser/FailureClassifier/FeedbackInjector/TerminationDecider）全部代码化、可脱 LLM 单测
+- 累计 63 测试全绿；重点维度五机制全部代码化、可脱 LLM 单测
+
+## WS-C 治理护栏 完成
+- T10 Guardrail（commit b675d9f）：路径白名单+规范化，只拦写动作，10 测试
+- T11 HitlStateMachine（commit ec4f03e）：RUNNING/PAUSED/TERMINATED，approve/deny 回灌"被拒"，8 测试
+
+## WS-D 基础设施 完成
+- T12 MemoryStore（commit 941d497）：自实现 JSON 持久化，6 测试
+- T13 ConfigLoader（commit 1d2888e）：YAML+默认兜底，jackson-dataformat-yaml，4 测试
+- T14 CredentialStore（commit 52e00a6）：AES-GCM+PBKDF2 加密文件 + env 回退，8 测试
+
+## WS-E 工具分发 完成
+- T15 ToolDispatcher（commit 4a1bb2f）：5 工具+output 契约+PathGuard，10 测试
+
+## WS-F 主循环集成 完成
+- T16 AgentLoop（commit 271f8fe）：串联全部模块，护栏/反馈/停机/非法 JSON 重试，4 测试
+- MockLlm 增加上下文捕获（供演示②断言回灌内容）
+
+## WS-H 机制演示 完成（§A.6）
+- T18 MechanismDemosTest（commit 待填）：mock LLM 下确定性复现三行为
+  ① 护栏拦截 edit_file(src/test)→文件未变+回灌"被拒"
+  ② 反馈闭环：第1轮 run_tests 失败→第2轮上下文含 ASSERTION_FAILURE + Foo.java:42
+  ③ 重点维度：FailureClassifier 分类 + TerminationDecider 无进展停机
+- `mvn -Dtest=MechanismDemosTest test` 一键复现，3/3 过
+- 累计 116 测试全绿
