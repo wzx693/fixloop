@@ -16,13 +16,15 @@ unit-test:
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
 
+# 用 Kaniko 构建 Docker 镜像（不需要 Docker-in-Docker，shared runner 友好）。
+# --no-push 只验证 Dockerfile 能构建（不推 registry，免凭据）。§4.8 容器分发 CI 构建。
 build-image:
   stage: build
-  image: docker:24
-  services:
-    - docker:24-dind
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
   script:
-    - docker build -t fixloop:$CI_COMMIT_SHORT_SHA .
+    - /kaniko/executor --context "$CI_PROJECT_DIR" --dockerfile "$CI_PROJECT_DIR/Dockerfile" --no-push
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   allow_failure: true
