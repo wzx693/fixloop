@@ -1,0 +1,28 @@
+# FixLoop CI（NJU Git / GitLab）。§五.6：必须含名为 unit-test 的 job。
+stages:
+  - test
+  - build
+
+unit-test:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - mvn -B test
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - target/surefire-reports/TEST-*.xml
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+
+build-image:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  script:
+    - docker build -t fixloop:$CI_COMMIT_SHORT_SHA .
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  allow_failure: true
