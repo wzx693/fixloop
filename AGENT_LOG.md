@@ -78,3 +78,7 @@
 ## 全部完成
 - 21/21 task；123 测试全绿；6 维度最低实现 + 反馈闭环重点深入
 - 交付物：SPEC/PLAN/SPEC_PROCESS/AGENT_LOG/README/REFLECTION + 源码 + Dockerfile + .gitlab-ci.yml + 3 机制演示
+
+## 偏离记录（§3.6）
+- **未用 git worktree / PR 工作流**：用户选择"顺序实现"（见对话），故 B/C/D/E 在 main 上顺序提交，未开 feature 分支/PR。§4.6.1/§4.7 期望"每个 worktree 对应一个 PR"。替代：22+ 个 per-task commit 提供了细粒度历史（满足"拒绝单次 commit"），冷启动验证（§4.5）替代了"陌生 subagent 据 spec 自主实现"的并行验证。
+- **冷启动 agent 与主 agent 同模型族**：用户手动跑了不同编码智能体（路径 A），但底层可能同模型族；若严格"不同类型"，应以 Claude Code/Codex/Gemini CLI 等异构 agent 重跑一次。
