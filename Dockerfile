@@ -11,10 +11,11 @@ RUN mvn -B -q clean package -DskipTests
 
 FROM eclipse-temurin:21-jdk
 WORKDIR /app
-COPY --from=build /build/target/fixloop-*.jar /app/fixloop.jar
+COPY --from=build /build/target/fixloop-*-shaded.jar /app/fixloop.jar
 # 运行时需要 mvn 来跑被测项目的测试
 COPY --from=build /usr/share/maven /usr/share/maven
 ENV MAVEN_HOME=/usr/share/maven
 ENV PATH="/usr/share/maven/bin:${PATH}"
-# 默认 CLI 入口；Web 部署时覆盖为：java -cp /app/fixloop.jar io.fixloop.web.WebMain
-ENTRYPOINT ["java", "-jar", "/app/fixloop.jar"]
+# 默认 CLI 入口（CMD 以便云平台覆盖）；Web 部署用 dockerCommand 覆盖：
+#   java -Xmx256m -cp /app/fixloop.jar io.fixloop.web.WebMain
+CMD ["java", "-jar", "/app/fixloop.jar"]
