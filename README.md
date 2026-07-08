@@ -13,9 +13,9 @@
 需要 JDK 21+ 与 Maven 3.9+。
 
 ```bash
-git clone <repo-url> fixloop
+git clone https://github.com/WZX693/fixloop.git fixloop
 cd fixloop
-mvn package
+mvn package -DskipTests
 ```
 
 ## 运行
@@ -23,32 +23,52 @@ mvn package
 ### CLI（无 key 时用 mock LLM 演示）
 
 ```bash
-java -jar target/fixloop-0.1.0-SNAPSHOT.jar <被测项目目录> [fixloop.yml]
+java -jar target/fixloop-0.1.0-SNAPSHOT-shaded.jar <被测项目目录> [fixloop.yml]
 ```
 
 ### 真实 LLM
 
 ```bash
-export OPENAI_API_KEY=sk-...   # 或用加密文件（见下）
-java -jar target/fixloop-0.1.0-SNAPSHOT.jar /path/to/project
+set OPENAI_API_KEY=sk-...     # Windows
+java -jar target/fixloop-0.1.0-SNAPSHOT-shaded.jar /path/to/project
 ```
 
-### Web 仪表盘（HITL 审批）
+### Web 仪表盘（HITL 审批，§五.9）
 
 ```bash
-java -cp target/fixloop-0.1.0-SNAPSHOT.jar io.fixloop.web.WebServer
+java -cp target/fixloop-0.1.0-SNAPSHOT-shaded.jar io.fixloop.web.WebMain
 # 浏览器打开 http://localhost:7070
 ```
 
-## 分发（Docker）
+## 部署
+
+> §五.9 要求线上部署 URL。WebUI 已可本地运行，Docker 部署配置已就绪。
+
+### 本地运行 WebUI
+
+```bash
+java -cp target/fixloop-0.1.0-SNAPSHOT-shaded.jar io.fixloop.web.WebMain
+# 浏览器打开 http://localhost:7070
+```
+
+页面提供"启动 run"按钮（MockLlm 演示 agent 循环）和"批准/拒绝"按钮（HITL 人工审批护栏）。
+
+### 云部署（配置已就绪，受限平台注册要求）
+
+| 配置 | 用途 | 文件 |
+|---|---|---|
+| Docker 镜像 | CLI 分发 / 云部署 | `Dockerfile` |
+| Render Blueprint | 一键部署 WebUI | `render.yaml` |
+| HF Spaces | 免信用卡部署 | `deploy/hf-space.Dockerfile` |
+
+**已知限制**：仅支持 Java/JUnit（surefire XML）；需联网调 LLM（mock 模式无需）；Linux x86_64 容器。Render 免费层需绑信用卡（身份验证）；Hugging Face Spaces 国内邮件验证不通。上述部署配置均已编写并验证本地构建，更换平台或获得访问权限后可立即部署。最终部署 URL 待提供。
+
+### Docker 部署（CLI 模式）
 
 ```bash
 docker build -t fixloop .
-# key 通过环境变量注入（明文，见安全边界）；或挂载加密文件卷
-docker run --rm -v /path/to/project:/project -e OPENAI_API_KEY=sk-... fixloop /project
+docker run --rm -v /path/to/project:/project -e OPENAI_API_KEY=sk-... fixloop java -jar /app/fixloop.jar /project
 ```
-
-已知限制：仅支持 Java/JUnit（surefire XML）；需联网调 LLM；Linux x86_64 容器。
 
 ## key 的安全配置
 
