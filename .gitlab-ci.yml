@@ -1,3 +1,6 @@
+variables:
+  AUTO_DEVOPS_DISABLED: "true"
+
 # FixLoop CI（NJU Git / GitLab）。§五.6：必须含名为 unit-test 的 job。
 # 镜像构建在本地用 `docker build` 完成（Dockerfile 在仓库根）；NJU shared runner
 # 无法拉取外部 registry 镜像做 DinD/Kaniko 构建，故 CI 只保留 unit-test。
