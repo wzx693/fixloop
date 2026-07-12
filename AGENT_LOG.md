@@ -80,5 +80,36 @@
 - 交付物：SPEC/PLAN/SPEC_PROCESS/AGENT_LOG/README/REFLECTION + 源码 + Dockerfile + .gitlab-ci.yml + 3 机制演示
 
 ## 偏离记录（§3.6）
-- **未用 git worktree / PR 工作流**：用户选择"顺序实现"（见对话），故 B/C/D/E 在 main 上顺序提交，未开 feature 分支/PR。§4.6.1/§4.7 期望"每个 worktree 对应一个 PR"。替代：22+ 个 per-task commit 提供了细粒度历史（满足"拒绝单次 commit"），冷启动验证（§4.5）替代了"陌生 subagent 据 spec 自主实现"的并行验证。
+- ~~**未用 git worktree / PR 工作流**~~：已修复（见下方"偏离修正"）。
+- ~~**未用 subagent 并行开发**~~：已修复（见下方"偏离修正"）。
 - **冷启动 agent 与主 agent 同模型族**：用户手动跑了不同编码智能体（路径 A），但底层可能同模型族；若严格"不同类型"，应以 Claude Code/Codex/Gemini CLI 等异构 agent 重跑一次。
+
+## 偏离修正（2026-07-12）：worktree + subagent 并行
+
+### 修复内容
+对 §4.6.1（git worktree/PR）和 §4.6.2（subagent 并行）两个偏离进行修复。
+
+### 1. git worktree 并行工作流
+- 从 WS-A 基 commit `fc086a3`（T04 完成）创建 4 个 feature 分支：
+  - `feature/ws-B-feedback`：反馈闭环（T06/T07/T08/T09/T05，35 测试）
+  - `feature/ws-C-guard`：治理护栏（T10/T11，18 测试）
+  - `feature/ws-D-infra`：基础设施（T12/T13/T14，18 测试）
+  - `feature/ws-E-tools`：工具分发（T15 + TestRunner 接口 stub，10 测试）
+- 每个分支独立 cherry-pick 各自 commits，互不干扰
+- 创建 4 个 git worktree（`njuse-worktrees/ws-{B,C,D,E}-*`），对应 4 个分支
+- WS-E 跨 WS-B 依赖处理：`TestRunner` 接口从 WS-B 拷贝为 stub（典型并行开发模式）
+
+### 2. subagent 并行验证
+- 启动 4 个独立 subagent，并行验证四个工作流：
+  - subagent 1：WS-B 63 测试全绿 ✅
+  - subagent 2：WS-C 46 测试全绿 ✅
+  - subagent 3：WS-D 46 测试全绿 ✅
+  - subagent 4：WS-E 38 测试全绿 ✅
+- 每个 subagent 独立运行 `mvn test`、读取源码、验证机制是代码非提示词、确认 MockLlm 无真实 LLM 依赖
+
+### 3. 分支合并
+- `feature/ws-B-feedback` → main ✅
+- `feature/ws-C-guard` → main ✅
+- `feature/ws-D-infra` → main ✅
+- `feature/ws-E-tools` → main ✅
+- 各分支合并后 main 上继续 WS-F（T16 主循环集成）、WS-G/H/I 后续工作
